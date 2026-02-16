@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HERO S³ Eco-Coach Dashboard</title>
+
+<!-- Chart.js for graphs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0b1220;
+    color:white;
+}
+
+.header{
+    padding:18px;
+    background:#111827;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    padding:20px;
+}
+
+.card{
+    background:#1f2937;
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 0 12px rgba(0,0,0,0.4);
+}
+
+h3{
+    margin-top:0;
+    color:#38bdf8;
+}
+
+.value{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.green{color:#22c55e;}
+.orange{color:#f59e0b;}
+
+canvas{
+    background:#111827;
+    border-radius:10px;
+}
+
+.footer{
+    text-align:center;
+    padding:10px;
+    color:#9ca3af;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🚀 HERO S³ Mobility Platform — ECO-COACH
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>⚡ Real-Time Mileage</h3>
+<div class="value green">78 kmpl</div>
+<p>AI Combustion Optimised</p>
+</div>
+
+<div class="card">
+<h3>💰 Running Cost</h3>
+<div class="value">₹1.28/km</div>
+<p>↓ from ₹1.54/km</p>
+</div>
+
+<div class="card">
+<h3>🔋 Energy Utilisation</h3>
+<div class="value green">40%</div>
+<p>Recovered Waste Heat Active</p>
+</div>
+
+<div class="card">
+<h3>🧠 Eco Riding Score</h3>
+<canvas id="scoreChart"></canvas>
+</div>
+
+<div class="card">
+<h3>📊 Fuel Saving Trend</h3>
+<canvas id="fuelChart"></canvas>
+</div>
+
+<div class="card">
+<h3>🌱 Emission Reduction</h3>
+<canvas id="co2Chart"></canvas>
+</div>
+
+</div>
+
+<div class="footer">
+Eco-Coach Concept Interface — Smart • Sustainable • Safe
+</div>
+
+<script>
+
+// Eco Score Gauge (Doughnut)
+new Chart(document.getElementById("scoreChart"),{
+    type:"doughnut",
+    data:{
+        labels:["Eco Score","Remaining"],
+        datasets:[{
+            data:[85,15],
+            backgroundColor:["#22c55e","#374151"]
+        }]
+    },
+    options:{
+        plugins:{legend:{display:false}},
+        cutout:"75%"
+    }
+});
+
+// Fuel Saving Line Graph
+new Chart(document.getElementById("fuelChart"),{
+    type:"line",
+    data:{
+        labels:["Mon","Tue","Wed","Thu","Fri","Sat"],
+        datasets:[{
+            label:"Fuel Saved (%)",
+            data:[5,8,10,12,14,15],
+            borderColor:"#38bdf8",
+            tension:0.4
+        }]
+    },
+    options:{
+        scales:{y:{beginAtZero:true}}
+    }
+});
+
+// CO2 Reduction Bar Chart
+new Chart(document.getElementById("co2Chart"),{
+    type:"bar",
+    data:{
+        labels:["Baseline","S³ Platform"],
+        datasets:[{
+            label:"CO₂ Emission Index",
+            data:[100,85],
+            backgroundColor:["#ef4444","#22c55e"]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
